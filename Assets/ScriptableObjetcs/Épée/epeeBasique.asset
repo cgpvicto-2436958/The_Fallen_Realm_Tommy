@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7614868d9fdf75349a1aa31abef41f57, type: 3}
+  m_Name: epeeBasique
+  m_EditorClassIdentifier: 
+  degats: 5
+  modele: {fileID: 3213851043470871558, guid: 2c0b0331fcac45f4ba9c9387a7bd5e86, type: 3}

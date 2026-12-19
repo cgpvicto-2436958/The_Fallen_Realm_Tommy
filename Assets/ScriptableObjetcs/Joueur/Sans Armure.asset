@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7421bfd832c7924693bd1a8d61401c2, type: 3}
+  m_Name: Sans Armure
+  m_EditorClassIdentifier: 
+  pointsDeVie: 50
+  modele: {fileID: 5917349024182066387, guid: 6bb744eaadb91ab4b985d375e3fa857b, type: 3}
