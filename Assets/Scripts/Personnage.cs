@@ -54,7 +54,8 @@ public class Personnage : MonoBehaviour
     private bool possedeArmure;
 
     private Dictionary<string, string> tipsParTag;
-    private Dictionary<string, (Action action, string message)> coffresParTag;
+    private Dictionary<string, (Action action, string message)> coffresParTag;    
+    private string coffreEnPortee;
 
     void Start()
     {
@@ -129,7 +130,12 @@ public class Personnage : MonoBehaviour
 
     void Update()
     {
-
+        if (coffreEnPortee != null && interagirAction.WasPressedThisFrame())
+        {
+            var coffre = coffresParTag[coffreEnPortee];
+            coffre.action();
+            controllerInterface.ChangerTipsTexte(coffre.message);
+        }
     }
 
     public void RecevoirDegats(int degatsRecus)
@@ -242,6 +248,9 @@ public class Personnage : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (coffresParTag.ContainsKey(other.tag))
+            coffreEnPortee = other.tag;
+
         if (GererPorte(other, true) || coffresParTag.ContainsKey(other.tag))
         {
             controllerInterface.ChangerTipsTexte("Appuyez sur e pour interagir");
@@ -258,15 +267,13 @@ public class Personnage : MonoBehaviour
         {
             controllerInterface.ChangerTipsTexte(tip);
         }
-        else if (coffresParTag.TryGetValue(other.tag, out var coffre) && interagirAction.WasPressedThisFrame())
-        {
-            coffre.action();
-            controllerInterface.ChangerTipsTexte(coffre.message);
-        }
     }
 
     private void OnTriggerExit(Collider other)
     {
+        if (coffreEnPortee != null && other.tag == coffreEnPortee)
+            coffreEnPortee = null;
+
         if (GererPorte(other, false)
             || tipsParTag.ContainsKey(other.tag)
             || coffresParTag.ContainsKey(other.tag))
