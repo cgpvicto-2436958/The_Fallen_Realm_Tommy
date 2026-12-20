@@ -11,6 +11,9 @@ public class MenuPause : MonoBehaviour
     private StarterAssets.ThirdPersonController controleur;
     private bool enPause;
 
+    /// <summary>
+    /// Se fait une fois avant le début du jeu récupère le controlleur de l'interface et trouve l'action pour ouvrir le menu
+    /// </summary>
     private void Awake()
     {
         controllerInterface = GetComponent<ControllerInterface>();
@@ -28,23 +31,35 @@ public class MenuPause : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Se fait une fois au début du jeu va chercher le controlleur 3e personne du joueur
+    /// </summary>
     private void Start()
     {
         controleur = FindFirstObjectByType<StarterAssets.ThirdPersonController>();
     }
 
+    /// <summary>
+    /// active l'action du menu
+    /// </summary>
     private void OnEnable()
     {
         if (menuAction != null)
             menuAction.Enable();
     }
 
+    /// <summary>
+    /// désactive l'action du menu
+    /// </summary>
     private void OnDisable()
     {
         if (menuAction != null)
             menuAction.Disable();
     }
 
+    /// <summary>
+    /// Se fait une fois par frame et détecte l'aciton du menu
+    /// </summary>
     private void Update()
     {
         if (menuAction == null || !menuAction.WasPressedThisFrame())
@@ -60,6 +75,9 @@ public class MenuPause : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// met le jeu en pause
+    /// </summary>
     private void MettreEnPause()
     {
         if (Time.timeScale == 0f)
@@ -78,6 +96,9 @@ public class MenuPause : MonoBehaviour
         controllerInterface.AfficherMenuPause();
     }
 
+    /// <summary>
+    /// Reprends le jeu
+    /// </summary>
     public void Reprendre()
     {
         if (!enPause)
@@ -96,6 +117,9 @@ public class MenuPause : MonoBehaviour
         controllerInterface.CacherMenuPause();
     }
 
+    /// <summary>
+    /// quitte le jeu
+    /// </summary>
     public void Quitter()
     {
 #if UNITY_EDITOR

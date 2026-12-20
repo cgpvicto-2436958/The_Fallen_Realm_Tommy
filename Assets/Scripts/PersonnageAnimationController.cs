@@ -43,6 +43,9 @@ public class PersonnageAnimatorController : MonoBehaviour
 
     public bool mourir;
 
+    /// <summary>
+    /// Se fait une fois avant le début trouve les actions et le personnage
+    /// </summary>
     private void Awake()
     {
         joueur = inputActionsMaison.FindActionMap("Joueur");
@@ -53,16 +56,25 @@ public class PersonnageAnimatorController : MonoBehaviour
             personnage = GetComponent<Personnage>();
     }
 
+    /// <summary>
+    /// Active l'actionMap du joueur
+    /// </summary>
     private void OnEnable()
     {
         joueur.Enable();
     }
 
+    /// <summary>
+    /// Désactive l'actionMap du joueur
+    /// </summary>
     private void OnDisable()
     {
         joueur.Disable();
     }
 
+    /// <summary>
+    /// Se fait une fois par frame, surveille tout ce qui est lié aux animations
+    /// </summary>
     void Update()
     {
         if (Time.timeScale == 0f)
@@ -93,6 +105,9 @@ public class PersonnageAnimatorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// met à jour les paramêtres de l'animateur
+    /// </summary>
     private void MettreAJourParametres()
     {
         Vector3 velocite = personnageController.velocity;
@@ -104,6 +119,9 @@ public class PersonnageAnimatorController : MonoBehaviour
         animator.SetFloat("Y", velocite.y);
     }
 
+    /// <summary>
+    /// Gère le saut du joueur
+    /// </summary>
     private void GererSaut()
     {
         if (inputs.jump && !sautPrecedent && (personnageController.isGrounded || auSolPrecedent))
@@ -115,6 +133,9 @@ public class PersonnageAnimatorController : MonoBehaviour
         auSolPrecedent = personnageController.isGrounded;
     }
 
+    /// <summary>
+    /// Gère le clic du joueur
+    /// </summary>
     private void GererClic()
     {
         if (!attaquerAction.WasPressedThisFrame())
@@ -136,6 +157,11 @@ public class PersonnageAnimatorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Après une demande de combo, attend que l'Animator passe vraiment à l'attaque suivante, et annule le combo s'il ne change pas à temps
+    /// </summary>
+    /// <param name="etat">L'état actuel</param>
+    /// <param name="enTransition">Si l'animator est en train de changer d'état</param>
     private void GererAttenteNouvelEtat(AnimatorStateInfo etat, bool enTransition)
     {
         if (!attenteNouvelEtat)
@@ -154,11 +180,15 @@ public class PersonnageAnimatorController : MonoBehaviour
 
         if (minuteurChangement >= delaiSecurite)
         {
-            Debug.LogWarning("Combo annulé : l'Animator n'a pas changé d'attaque. Vérifie la flèche vers l'attaque suivante (Combo Equals 2 ou 3, Has Exit Time décoché).");
             TerminerCombo();
         }
     }
 
+    /// <summary>
+    /// Surveille le combo en cours et le termine quand l'attaque est finie, ou si l'Animator n'entre jamais dans une attaque
+    /// </summary>
+    /// <param name="dansAttaque">Si l'animator est en train de jouer une attauqe</param>
+    /// <param name="enTransition">Si l'animator est en transition</param>
     private void SurveillerCombo(bool dansAttaque, bool enTransition)
     {
         if (comboActuel == 0)
@@ -181,12 +211,16 @@ public class PersonnageAnimatorController : MonoBehaviour
 
             if (minuteurSecurite >= delaiSecurite)
             {
-                Debug.LogWarning("Combo annulé : l'Animator n'est jamais entré dans un état avec le Tag 'Attaque'. Vérifie le Tag des 3 états d'attaque et la flèche vers Attack_A_1.");
                 TerminerCombo();
             }
         }
     }
 
+    /// <summary>
+    ///  Déclenche le coup (Frapper) une seule fois par attaque, quand l'animation atteint le moment de l'impact
+    /// </summary>
+    /// <param name="etat">État actuel de l'animator</param>
+    /// <param name="enTransition">si l'animator est en transition</param>
     private void GererImpact(AnimatorStateInfo etat, bool enTransition)
     {
         if (comboActuel == 0 || attenteNouvelEtat || enTransition || !etat.IsTag("Attaque"))
@@ -214,6 +248,11 @@ public class PersonnageAnimatorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gère la fin d'une attaque et si on doit terminer le combo ou continuer
+    /// </summary>
+    /// <param name="etat">État actuel de l'animator</param>
+    /// <param name="enTransition">Si l'animator est en transition</param>
     private void GererFinAttaque(AnimatorStateInfo etat, bool enTransition)
     {
         if (comboActuel == 0 || attenteNouvelEtat || enTransition || !etat.IsTag("Attaque"))
@@ -236,6 +275,10 @@ public class PersonnageAnimatorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Passe à la prochaine attaque du combo
+    /// </summary>
+    /// <param name="etat">L'état actuel de l'animator</param>
     private void PasserAttaqueSuivante(AnimatorStateInfo etat)
     {
         comboActuel++;
@@ -247,6 +290,9 @@ public class PersonnageAnimatorController : MonoBehaviour
         animator.SetInteger("Combo", comboActuel);
     }
 
+    /// <summary>
+    /// Termine le combo
+    /// </summary>
     private void TerminerCombo()
     {
         comboActuel = 0;
@@ -261,6 +307,10 @@ public class PersonnageAnimatorController : MonoBehaviour
         animator.SetInteger("Combo", 0);
     }
 
+    /// <summary>
+    /// Change l'animateur du joueur
+    /// </summary>
+    /// <param name="nouvelAnimator">Le nouvel animator</param>
     public void ChangerAnimator(Animator nouvelAnimator)
     {
         animator = nouvelAnimator;
