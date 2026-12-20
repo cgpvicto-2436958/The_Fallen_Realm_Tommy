@@ -31,6 +31,9 @@ public class Boss : MonoBehaviour
 
     private Coroutine coroutineAttaque;
 
+    /// <summary>
+    /// S'exécute une fois au commencement du jeu
+    /// </summary>
     private void Start()
     {
         animator = GetComponent<Animator>();
@@ -71,6 +74,9 @@ public class Boss : MonoBehaviour
 
     }
 
+    /// <summary>
+    /// S'exécute 1 fois par frame
+    /// </summary>
     private void Update()
     {
         if (!vivant || positionJoueur == null) return;
@@ -104,6 +110,10 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Méthode permettant au boss de recevoir des dégats et gère sa mort
+    /// </summary>
+    /// <param name="degatsRecus"></param>
     public void RecevoirDegats(int degatsRecus)
     {
         if (!vivant) return;
@@ -130,6 +140,9 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Réinitialise le boss avec son état d'origine
+    /// </summary>
     public void Reinitialiser()
     {
         if (!vivant) return;
@@ -142,6 +155,10 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Coroutine qui cycle les attaques du boss
+    /// </summary>
+    /// <returns>Un IEnumerator utilisé par Unity pour exécuter la coroutine</returns>
     private IEnumerator CycleAttaque()
     {
         while (true)
@@ -164,6 +181,10 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Détecte si le joueur est à la portée du boss
+    /// </summary>
+    /// <returns>Si le joueur est dans la portée</returns>
     private bool JoueurALaPortee()
     {
         Vector3 versJoueur = positionJoueur.position - transform.position;
@@ -171,6 +192,9 @@ public class Boss : MonoBehaviour
         return versJoueur.magnitude <= distanceAttaque + margePortee;
     }
 
+    /// <summary>
+    /// Interrompt l'attaque du boss
+    /// </summary>
     private void ArreterAttaque()
     {
         if (coroutineAttaque != null)
@@ -180,6 +204,10 @@ public class Boss : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// réoriente le boss dans une autre direction
+    /// </summary>
+    /// <param name="direction">Le vecteur où le boss doit regarder</param>
     private void Tourner(Vector3 direction)
     {
         if (direction == Vector3.zero) return;
@@ -188,6 +216,12 @@ public class Boss : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, cible, vitesseRotation * Time.deltaTime);
     }
 
+    /// <summary>
+    /// Change l'état d'animation du boss
+    /// </summary>
+    /// <param name="idle">Le boss est immobile</param>
+    /// <param name="marcher">Le boss marche</param>
+    /// <param name="attaquer">Le boss attaque</param>
     private void ChangerEtat(bool idle, bool marcher, bool attaquer)
     {
         animator.SetBool("idle", idle);

@@ -57,6 +57,9 @@ public class Personnage : MonoBehaviour
     private Dictionary<string, (Action action, string message)> coffresParTag;    
     private string coffreEnPortee;
 
+    /// <summary>
+    /// se fait une fois au lancement, prépare tout les objets liés au joueur pour commencer
+    /// </summary>
     void Start()
     {
         Time.timeScale = 1f;
@@ -90,6 +93,9 @@ public class Personnage : MonoBehaviour
         controllerInterface.ChangerRemplissageJoueur((float)pv / pvMax);
     }
 
+    /// <summary>
+    /// Se fait une fois avant le lancement du jeu initialise les dictionnaires et l'action interagir
+    /// </summary>
     private void Awake()
     {
         joueur = inputActionsMaison.FindActionMap("Joueur");
@@ -112,22 +118,34 @@ public class Personnage : MonoBehaviour
         };
     }
 
+    /// <summary>
+    /// Enlève la possibilité au joueur de changer d'état
+    /// </summary>
     private void OnDestroy()
     {
         if (machineEtats != null)
             machineEtats.EtatChange -= SurChangementEtat;
     }
 
+    /// <summary>
+    /// active l'actionMap joueur
+    /// </summary>
     private void OnEnable()
     {
         joueur.Enable();
     }
 
+    /// <summary>
+    /// Désactive l'action map joueur
+    /// </summary>
     private void OnDisable()
     {
         joueur.Disable();
     }
 
+    /// <summary>
+    /// Se fait une fois par frame détecte une interaction avec un coffre
+    /// </summary>
     void Update()
     {
         if (coffreEnPortee != null && interagirAction.WasPressedThisFrame())
@@ -138,6 +156,10 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// permet au joueur de recevoir des dégats
+    /// </summary>
+    /// <param name="degatsRecus">Le nombre de dégats recus</param>
     public void RecevoirDegats(int degatsRecus)
     {
         if (EstMort || invulnerabilite)
@@ -162,6 +184,10 @@ public class Personnage : MonoBehaviour
             machineEtats.MettreAJour(pv, pvMax);
     }
 
+    /// <summary>
+    /// Gère le changement d'état
+    /// </summary>
+    /// <param name="nouvelEtat">Le nouvel état du joueur</param>
     private void SurChangementEtat(EtatJoueur nouvelEtat)
     {
         switch (nouvelEtat)
@@ -179,6 +205,9 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gère la mort du joueur
+    /// </summary>
     private void GererMort()
     {
         if (controleur != null)
@@ -193,6 +222,9 @@ public class Personnage : MonoBehaviour
         AudioListener.pause = true;
     }
 
+    /// <summary>
+    /// Fait réapparaitre le joueur avec l'état de départ
+    /// </summary>
     public void Reapparaitre()
     {
         if (!EstMort)
@@ -228,6 +260,9 @@ public class Personnage : MonoBehaviour
             controleur.enabled = true;
     }
 
+    /// <summary>
+    /// Permet au joueur de frapper un ennemi
+    /// </summary>
     public void Frapper()
     {
         if (EstMort || boss == null) return;
@@ -246,6 +281,10 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Détecte l'entrée dans un trigger et trouve dans lequel le joueur est entré
+    /// </summary>
+    /// <param name="other">L'autre objet dans la collision</param>
     private void OnTriggerEnter(Collider other)
     {
         if (coffresParTag.ContainsKey(other.tag))
@@ -261,6 +300,10 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Détecte quand le joueur reste dans un trigger et trouve le bon message pour chaque tag
+    /// </summary>
+    /// <param name="other">L'autre objet dans la collision</param>
     private void OnTriggerStay(Collider other)
     {
         if (tipsParTag.TryGetValue(other.tag, out string tip))
@@ -269,6 +312,10 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Détecte quand le joueur quitte un trigger
+    /// </summary>
+    /// <param name="other">l'autre objet qui quitte la collision</param>
     private void OnTriggerExit(Collider other)
     {
         if (coffreEnPortee != null && other.tag == coffreEnPortee)
@@ -282,6 +329,12 @@ public class Personnage : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gère la portée entre le joueur et les portes
+    /// </summary>
+    /// <param name="other">l'autre objet</param>
+    /// <param name="proche">si le joueur est près de la porte ou non</param>
+    /// <returns>Si l'autre collider est une porte</returns>
     private bool GererPorte(Collider other, bool proche)
     {
         if (other.CompareTag("MiniPorte"))
@@ -309,6 +362,10 @@ public class Personnage : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Change le modèle de scriptableObject du joueur
+    /// </summary>
+    /// <param name="donnees">Les données liées au personnage</param>
     private void ChangerModele(PersonnageData donnees)
     {
         if (donnees == null || donnees.modele == null)
@@ -356,6 +413,9 @@ public class Personnage : MonoBehaviour
         modeleActuelDansScene = nouveauModele;
     }
 
+    /// <summary>
+    /// Fait récupérer l'armure au joueur
+    /// </summary>
     public void RecupererCasque()
     {
         if (possedeArmure) return;
@@ -371,6 +431,10 @@ public class Personnage : MonoBehaviour
             machineEtats.MettreAJour(pv, pvMax);
     }
 
+    /// <summary>
+    /// Fait changer d'épée au joueur
+    /// </summary>
+    /// <param name="donnees">Les données de l'épée</param>
     private void ChangerEpee(EpeeData donnees)
     {
         if (donnees == null || donnees.modele == null)
@@ -389,12 +453,18 @@ public class Personnage : MonoBehaviour
         modeleEpeeActuel.transform.localScale = Vector3.one;
     }
 
+    /// <summary>
+    /// Améliore l'épée du joueur
+    /// </summary>
     public void AmeliorerEpee()
     {
         epeeActuelle = epeeStage2;
         ChangerEpee(epeeActuelle);
     }
 
+    /// <summary>
+    /// Active l'épée de développeur
+    /// </summary>
     public void ActiverEpeeDev()
     {
         ChangerEpee(epeeDev);
